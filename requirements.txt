@@ -1,0 +1,8 @@
+docling>=2.50.0
+python-dotenv>=1.1.0
+pydantic>=2.11.0
+tqdm>=4.67.0
+black>=25.1.0
+isort>=6.0.0
+flake8>=7.3.0
+mypy>=1.17.0
