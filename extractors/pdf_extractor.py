@@ -1,6 +1,6 @@
 from docling.document_converter import DocumentConverter
 from .base_extractor import BaseExtractor
-
+from sanitizer.text_sanitizer import TextSanitizer
 
 class PDFExtractor(BaseExtractor):
     """Extract text from PDF documents using Docling."""
@@ -10,6 +10,6 @@ class PDFExtractor(BaseExtractor):
 
     def extract(self, file_path: str) -> str:
         result = self.converter.convert(file_path)
+        text = result.document.export_to_markdown()
 
-        # Markdown preserves headings and lists
-        return result.document.export_to_markdown()
+        return TextSanitizer.sanitize(text)

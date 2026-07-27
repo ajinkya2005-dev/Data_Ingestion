@@ -1,5 +1,6 @@
 from docling.document_converter import DocumentConverter
 from .base_extractor import BaseExtractor
+from sanitizer.text_sanitizer import TextSanitizer
 
 
 class DOCXExtractor(BaseExtractor):
@@ -10,4 +11,6 @@ class DOCXExtractor(BaseExtractor):
 
     def extract(self, file_path: str) -> str:
         result = self.converter.convert(file_path)
-        return result.document.export_to_markdown()
+        text = result.document.export_to_markdown()
+
+        return TextSanitizer.sanitize(text)
