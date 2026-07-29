@@ -9,8 +9,11 @@ class DOCXExtractor(BaseExtractor):
     def __init__(self):
         self.converter = DocumentConverter()
 
-    def extract(self, file_path: str) -> str:
+    def extract(self, file_path: str,sanitize: bool = False) -> str:
         result = self.converter.convert(file_path)
         text = result.document.export_to_markdown()
 
-        return TextSanitizer.sanitize(text)
+        if sanitize:
+            text = TextSanitizer.sanitize(text)
+
+        return text
